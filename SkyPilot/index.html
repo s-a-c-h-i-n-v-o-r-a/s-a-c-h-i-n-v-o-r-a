@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPilot — PPL Theory Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Home screen -->
+  <div id="screen-home" class="screen active">
+    <div class="home-content">
+      <div class="logo">✈️</div>
+      <h1>SkyPilot</h1>
+      <p class="tagline">Ace your pilot theory exam</p>
+      <div class="stats-bar">
+        <div class="stat"><span id="stat-best">0</span><label>Best Score</label></div>
+        <div class="stat"><span id="stat-streak">0</span><label>Best Streak</label></div>
+      </div>
+      <button class="btn-primary" id="btn-start">Start Training</button>
+      <button class="btn-secondary" id="btn-categories">Choose Category</button>
+    </div>
+  </div>
+
+  <!-- Category screen -->
+  <div id="screen-categories" class="screen">
+    <div class="top-bar">
+      <button class="btn-back" id="btn-back-home">← Back</button>
+      <h2>Categories</h2>
+    </div>
+    <div class="category-list" id="category-list"></div>
+  </div>
+
+  <!-- Quiz screen -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="progress-row">
+        <span id="q-counter">1 / 20</span>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <span id="score-display">0 pts</span>
+      </div>
+      <div class="streak-row">
+        <span id="streak-label">🔥 Streak: <strong id="streak-count">0</strong></span>
+        <span id="category-badge" class="badge"></span>
+      </div>
+    </div>
+    <div class="question-card">
+      <p id="question-text"></p>
+    </div>
+    <div class="options" id="options-container"></div>
+    <div class="explanation" id="explanation" style="display:none">
+      <p id="explanation-text"></p>
+      <button class="btn-primary" id="btn-next">Next →</button>
+    </div>
+  </div>
+
+  <!-- Results screen -->
+  <div id="screen-results" class="screen">
+    <div class="results-content">
+      <div id="result-icon" class="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-subtitle"></p>
+      <div class="result-stats">
+        <div class="stat"><span id="res-score">0</span><label>Points</label></div>
+        <div class="stat"><span id="res-correct">0</span><label>Correct</label></div>
+        <div class="stat"><span id="res-streak">0</span><label>Best Streak</label></div>
+      </div>
+      <div class="category-breakdown" id="category-breakdown"></div>
+      <button class="btn-primary" id="btn-retry">Play Again</button>
+      <button class="btn-secondary" id="btn-home">Home</button>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
